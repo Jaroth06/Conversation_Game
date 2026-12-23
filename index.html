@@ -175,7 +175,7 @@
       NA(`The queue bends around the counter. Somebody's rice is going cold.`),
       NPC(`"Hey, there you are! Save my spot. I'm just going to slip in at the front."`),
       YOU(`"Is that so."`),
-      IN(`He did this last term, at the photocopier. Nothing happened. That's why he does it.`),
+      IN(`He did this last time, at the photocopier. Nothing happened. That's why he does it.`),
       NPC(`"Come on, it's one plate. Who's it hurting?"`)
     ],
     KW: {
@@ -221,12 +221,12 @@
         ], route: { playful: 0, firm: 2, yielding: 1 }, dflt: { reply: [], goto: 'E6' } }
     },
     END: {
-      E1: { title: 'Fair Trade', lines: [NA(`He drifts to the back of the line, and the queue lets out a breath. Two plates later, you're sharing a table.`), IN(`A rule feels lighter when you both agree to it.`)] },
-      E2: { title: 'Running Joke', lines: [NA(`By the time you reach the counter, the joke is already between you, and someone behind you is laughing too.`), IN(`A joke can ask for what an order can't.`)] },
-      E3: { title: 'Quiet Peace', lines: [NA(`He waits beside you, hands in his pockets. Neither of you mentions it again.`), IN(`Nothing exploded. Maybe that was the point.`)] },
-      E4: { title: 'Cold Win', lines: [NA(`He stands behind you in silence, then takes a different table.`), IN(`You were right. Why doesn't it feel like winning?`)] },
-      E5: { title: 'Letting It Slide', lines: [NA(`He slips ahead, grinning, and the queue shuffles on as if nothing happened.`), IN(`Some rules only bend one way. Next term it will be the library desk.`)] },
-      E6: { title: 'Awkward Distance', lines: [NA(`He drifts forward and you drift back, and the gap fills up with the noise of the canteen.`), IN(`Silence says a lot. Just not always what you meant.`)] }
+      E1: { title: 'Fair Trade', lines: [NA(`He drifts to the back of the line, and the queue lets out a breath. Two plates later, you're sharing a table.`)] },
+      E2: { title: 'Running Joke', lines: [NA(`By the time you reach the counter, the joke is already between you, and someone behind you is laughing too.`)] },
+      E3: { title: 'Quiet Peace', lines: [NA(`He waits beside you, hands in his pockets. Neither of you mentions it again.`)] },
+      E4: { title: 'Cold Win', lines: [NA(`He stands behind you in silence, then takes a different table.`)] },
+      E5: { title: 'Letting It Slide', lines: [NA(`He slips ahead, grinning, and the queue shuffles on as if nothing happened.`)] },
+      E6: { title: 'Awkward Distance', lines: [NA(`He drifts forward and you drift back, and the gap fills up with the noise of the canteen.`)] }
     }
   };
   queue.N.R2D = Object.assign({}, queue.N.R2C, { intro: [NPC(`"Huh. Okay, okay. Is that a yes, then?"`)] });
@@ -240,7 +240,7 @@
       NPC(`"Thank you, thank you. Next!"`),
       YOU(`"Um, my change?"`),
       IN(`A hundred and twenty rupees. Not much. Enough for a tea.`),
-      NPC(`"No change today, no? Come tomorrow, I give you double. Next time, next time."`)
+      NPC(`"No change today, no? Come tomorrow. I'll give you then."`)
     ],
     KW: {
       playful: ['haha', 'hehe', 'lol', 'lmao', 'joke', 'funny', 'toffee', 'interest', 'bank', 'double', '😂', '🤣', '😆'],
@@ -249,11 +249,11 @@
     },
     N: {
       C1: { opts: [
-          o('1A', 'Joke', 'playful', 'wordplay', `"Double tomorrow? That's a better rate than the bank."`, 'R2A'),
+          o('1A', 'Joke', 'playful', 'wordplay', `"Tomorrow? Will there be interest, uncle?"`, 'R2A'),
           o('1B', 'Ask again', 'firm', 'direct, polite', `"I understand, but I'd like my change today, please."`, 'R2B'),
           o('1C', 'Let it go', 'yielding', 'acceptance', `(You nod and step aside with your plate.)`, 'R2C')
         ], route: { playful: 0, firm: 1, yielding: 2 }, dflt: { reply: [], goto: 'R2D' } },
-      R2A: { intro: [NPC(`"Ha! You are too clever, student. But look, look, the drawer is empty."`)], opts: [
+      R2A: { intro: [NPC(`"Got a smart mouth don't you? But look, look, the drawer is empty."`)], opts: [
           o('2A-1', 'Tease', 'playful', 'teasing', `"An empty drawer at lunch time, uncle? Somebody is robbing you."`, 'BW', { reply: [NPC(`"Ha! My wife. She takes it at the end of every day."`)], mood: 'warm' }),
           o('2A-2', 'Bargain', 'yielding', 'negotiating', `"Then give me a milk tea instead."`, 'BW', { reply: [NPC(`"Tea, I can do. Tea is easy. Sit, sit."`)], mood: 'warm' }),
           o('2A-3', 'Hold the line', 'firm', 'joking firmness', `"Lovely drawer. Now, my hundred and twenty?"`, 'BT', { reply: [NPC(`"Aiyo, you are a serious one."`)], mood: 'tense' })
@@ -263,7 +263,7 @@
           o('2B-2', 'Soften', 'yielding', 'politeness', `"I know it's busy. I just need it when you can."`, 'BW', { reply: [NPC(`"...Okay. You are polite, that is good."`)], mood: 'warm' }),
           o('2B-3', 'Sarcasm', 'playful', 'irony', `"Of course. I'll tell my bank you'll pay in toffees."`, 'BT', { reply: [NPC(`"Oh, now you are a comedian."`)], mood: 'tense' })
         ], route: { playful: 2, firm: 0, yielding: 1 }, dflt: { reply: [NPC(`"Wait, wait. I am counting."`)], mood: 'tense', goto: 'BT' } },
-      R2C: { intro: [NPC(`"Good, good. You are a nice student. Not like the ones who shout."`)], opts: [
+      R2C: { intro: [NPC(`"Good, good. You are a good one. Not like those who shout."`)], opts: [
           o('2C-1', 'Shrug', 'yielding', 'gesture', `(You shrug.)`, 'BS', { reply: [NPC(`"...You are sure, no? You look unhappy."`)], mood: 'sheepish' }),
           o('2C-2', 'Change the subject', 'yielding', 'deflection', `"What's the curry today? It smells amazing."`, 'BW', { reply: [NPC(`"Jackfruit! My wife's recipe. Come, I give extra gravy."`)], mood: 'warm' }),
           o('2C-3', 'Own it', 'firm', 'honesty', `"It's only a hundred and twenty. But it still bugs me."`, 'BS', { reply: [NPC(`"Ah. When you say it like that, I feel bad."`)], mood: 'sheepish' })
@@ -285,15 +285,21 @@
         ], route: { playful: 0, firm: 1, yielding: 2 }, dflt: { reply: [], goto: 'E6' } }
     },
     END: {
-      E1: { title: 'Fair Change', lines: [NA(`He digs under the till and finds a handful of coins. You count them together while the queue waits.`), IN(`Counting it out loud made it feel less like a favour.`)] },
-      E2: { title: 'Toffee Diplomacy', lines: [NA(`The twenty becomes a promise and a toffee. He's still smiling when you find a table.`), IN(`You are owed twenty rupees and, strangely, a friend.`)] },
-      E3: { title: 'Quiet Peace', lines: [NA(`He counts out the coins without a word, and you thank him. The next customer steps up.`), IN(`Nobody won. Nobody lost either.`)] },
-      E4: { title: 'Cold Win', lines: [NA(`You get every coin, and he doesn't look at you again.`), IN(`You were right. It cost more than twenty rupees.`)] },
-      E5: { title: 'Tea on the House', lines: [NA(`The tea arrives hot, in a chipped glass. You never mention the hundred and twenty again.`), IN(`Some debts get paid in tea.`)] },
-      E6: { title: 'Awkward Distance', lines: [NA(`He turns to the next customer, and you carry your plate away with the drawer shut between you.`), IN(`Silence kept the peace. It also kept your money.`)] }
+      E1: { title: 'Fair Change', lines: [NA(`He digs under the till and finds a handful of coins. You count them together while the queue waits.`)] },
+      E2: { title: 'Toffee Diplomacy', lines: [NA(`The twenty becomes a promise and a toffee. He's still smiling when you find a table.`)] },
+      E3: { title: 'Quiet Peace', lines: [NA(`He counts out the coins without a word, and you thank him. The next customer steps up.`)] },
+      E4: { title: 'Cold Win', lines: [NA(`You get every coin, and he doesn't look at you again.`)] },
+      E5: { title: 'Tea on the House', lines: [NA(`The tea arrives hot, in a chipped glass. You never mention the hundred and twenty again.`)] },
+      E6: { title: 'Awkward Distance', lines: [NA(`He turns to the next customer, and you carry your plate away with the drawer shut between you.`)] }
     }
   };
   vendor.N.R2D = Object.assign({}, vendor.N.R2C, { intro: [NPC(`"Hmm? What you say? Speak up, there is noise."`)] });
+
+  // write-only prompts: W1 comes after the second choice, W2 before the ending
+  queue.N.W1 = { write: true, intro: [NPC(`"Hang on. Be honest with me. What are you really thinking right now?"`)] };
+  queue.N.W2 = { write: true, intro: [NPC(`"Last thing, then. Anything else you want to say to me?"`)] };
+  vendor.N.W1 = { write: true, intro: [] };
+  vendor.N.W2 = { write: true, intro: [NPC(`"Anything else? Say, say."`)] };
 
   const SCENARIOS = [queue, vendor];
 
@@ -355,7 +361,7 @@
   function setStatus(kind) {
     const st = $('status');
     st.className = kind === 'turn' ? 'turn' : '';
-    st.querySelector('span').textContent = kind === 'turn' ? 'Your turn' : kind === 'wait' ? 'Click or press Space to continue' : '';
+    st.querySelector('span').textContent = kind === 'turn' ? 'Your turn' : kind === 'wait' ? 'Tap anywhere to continue' : '';
   }
   function setMood(m) { charEl.className = 'char m-' + m; }
   function talk() { charEl.classList.remove('talk'); void charEl.offsetWidth; charEl.classList.add('talk'); }
@@ -373,8 +379,8 @@
     let i = 0;
     const step = () => {
       showLine(lines[i]); i++;
-      if (i < lines.length) { advance = step; setStatus('wait'); hintEl.textContent = 'Click to continue'; }
-      else if (waitAtEnd) { advance = () => { advance = null; done && done(); }; setStatus('wait'); hintEl.textContent = 'Click to continue'; }
+      if (i < lines.length) { advance = step; setStatus('wait'); hintEl.textContent = 'Tap anywhere to continue'; }
+      else if (waitAtEnd) { advance = () => { advance = null; done && done(); }; setStatus('wait'); hintEl.textContent = 'Tap anywhere to continue'; }
       else { advance = null; setStatus(''); hintEl.textContent = ''; done && done(); }
     };
     if (!lines.length) { done && done(); return; }
@@ -386,7 +392,9 @@
       S.endId = goto;
       playLines((prefix || []).concat(SC.END[goto].lines), afterEnding, true);
     } else {
-      playLines((prefix || []).concat(SC.N[goto].intro || []), () => showChoices(goto));
+      const n = SC.N[goto];
+      // a write prompt with no line of its own: let the last reply be read first
+      playLines((prefix || []).concat(n.intro || []), () => showChoices(goto), n.write && !n.intro.length);
     }
   }
 
@@ -408,9 +416,15 @@
 
   function showChoices(id) {
     cur = SC.N[id]; cur.id = id; mode = 'choosing'; sel = null; previews = []; t0 = performance.now();
-    setStatus('turn'); hintEl.textContent = 'Choose a tone to see what you would say.';
-    choicesEl.innerHTML = '';
-    const labels = cur.opts.map(x => x.tone).concat(['Say it yourself']);
+    setStatus('turn'); choicesEl.innerHTML = '';
+    if (cur.write) {
+      if (!cur.intro.length) boxShow('you', 'You', '');
+      typed.value = ''; typed.hidden = false; sayBtn.hidden = false;
+      hintEl.textContent = 'Write your own reply, then press Say it.';
+      return;
+    }
+    hintEl.textContent = 'Choose a tone to see what you would say.';
+    const labels = cur.opts.map(x => x.tone);
     labels.forEach((lab, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'tone'; b.textContent = lab;
@@ -430,42 +444,37 @@
       return;
     }
     sel = i; btns.forEach((b, k) => b.classList.toggle('on', k === i));
-    const isTyped = i === cur.opts.length;
-    previews.push(isTyped ? 'Say it yourself' : cur.opts[i].tone);
+    previews.push(cur.opts[i].tone);
     sayBtn.hidden = false;
-    if (isTyped) {
-      boxShow('you', 'You \u00b7 Say it yourself', '');
-      lineEl.textContent = ''; typed.hidden = false; typed.value = ''; typed.focus();
-      hintEl.textContent = 'Type your own words, then press Say it. Or check another tone.';
-    } else {
-      typed.hidden = true;
-      boxShow('you', 'You \u00b7 ' + cur.opts[i].tone, cur.opts[i].text);
-      hintEl.textContent = 'Say it, or check another tone.';
-    }
+    boxShow('you', 'You \u00b7 ' + cur.opts[i].tone, cur.opts[i].text);
+    hintEl.textContent = 'Say it, or check another tone.';
   }
 
   function say() {
-    if (mode !== 'choosing' || sel === null) return;
-    const isTyped = sel === cur.opts.length;
-    let opt = null, text, bucket = null, fallback = false, reply, mood, goto;
-    if (isTyped) {
-      text = typed.value.trim();
-      if (!text) { typed.focus(); return; }
-      const r = routeTyped(cur, text, SC.KW); bucket = r.bucket; opt = r.opt;
-      if (opt) { reply = opt.reply; mood = opt.mood; goto = opt.goto; }
-      else { fallback = true; reply = cur.dflt.reply; mood = cur.dflt.mood; goto = cur.dflt.goto; }
-    } else {
-      opt = cur.opts[sel]; text = opt.text; reply = opt.reply; mood = opt.mood; goto = opt.goto;
-    }
+    if (mode !== 'choosing') return;
+    const write = !!cur.write;
+    if (!write && sel === null) return;
+    const opt = write ? null : cur.opts[sel];
+    const text = write ? typed.value.trim() : opt.text;
+    if (!text) { typed.focus(); return; }
     S.events.push({
-      scenario: SC.id, node: cur.id, tonesChecked: previews.slice(), chosen: isTyped ? 'Say it yourself' : opt.tone,
-      id: opt ? opt.id : null, bucket: isTyped ? bucket : opt.bucket, feature: opt ? opt.feat : null,
-      typedText: isTyped ? text : null, typedFellBack: isTyped ? fallback : null, responseMs: Math.round(performance.now() - t0)
+      scenario: SC.id, node: cur.id, tonesChecked: previews.slice(), chosen: write ? 'Written reply' : opt.tone,
+      id: write ? null : opt.id, bucket: write ? classify(text, SC.KW) : opt.bucket, feature: write ? null : opt.feat,
+      typedText: write ? text : null, typedFellBack: null, responseMs: Math.round(performance.now() - t0)
     });
     logAdd('you', text);
-    if (mood) { setMood(mood); S.moods[SC.id] = mood; }
+    typed.blur();
+    let goto, reply = [];
+    if (write) goto = S.next;
+    else {
+      reply = opt.reply || []; goto = opt.goto;
+      if (opt.mood) { setMood(opt.mood); S.moods[SC.id] = opt.mood; }
+      // slot a write-only prompt in before carrying on
+      const w = /^R2/.test(cur.id) ? 'W1' : /^B/.test(cur.id) ? 'W2' : null;
+      if (w) { S.next = goto; goto = w; }
+    }
     hideReply(); mode = 'playing';
-    enter(goto, reply || []);
+    enter(goto, reply);
   }
 
   /* ---------- scenarios and endings ---------- */
@@ -503,7 +512,7 @@
     const names = SCENARIOS.map(sc => sc.END[S.ends[sc.id]].title);
     $('endTitle').textContent = 'Endings: ' + names.join(' and ');
     const checked = S.events.reduce((n, x) => n + x.tonesChecked.length, 0);
-    $('endText').textContent = S.events.length + ' choices across two conversations, and you checked ' + checked + ' tones along the way.';
+    $('endText').textContent = S.events.length + ' replies across two conversations, and you checked ' + checked + ' tones along the way.';
     $('msg').textContent = ENDPOINT ? (S.sendFailed ? 'Some answers could not be sent. Please press Copy my results and send them to us.' : 'Your answers were sent anonymously.') : '';
     $('end').hidden = false;
   }
@@ -547,9 +556,9 @@
   $('copy').addEventListener('click', copyResults);
   sayBtn.addEventListener('click', say);
   typed.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); say(); } });
-  box.addEventListener('pointerdown', e => { if (mode === 'playing' && advance && !e.target.closest('button,input')) advance(); });
+  document.addEventListener('click', e => { if (mode === 'playing' && advance && !e.target.closest('button,input')) advance(); });
   document.addEventListener('keydown', e => {
-    if ((e.key === ' ' || e.key === 'Enter') && mode === 'playing' && advance && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); advance(); }
+    if (!e.defaultPrevented && (e.key === ' ' || e.key === 'Enter') && mode === 'playing' && advance && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); advance(); }
   });
 })();
 </script>
